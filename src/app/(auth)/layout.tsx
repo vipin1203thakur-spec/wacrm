@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <>{children}<footer className="p-4 text-center text-sm text-muted-foreground"><a href="/privacy-policy" className="underline underline-offset-4">ASKB Privacy Policy</a></footer></>;
 }
