@@ -20,5 +20,17 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return <>{children}<footer className="p-4 text-center text-sm text-muted-foreground"><a href="/privacy-policy" className="underline underline-offset-4">ASKB Privacy Policy</a></footer></>;
+  // Each auth page fills the space above the footer (flex-1), so the
+  // privacy link stays on the first screen instead of below the fold.
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      {children}
+      <footer className="p-4 text-center text-sm text-muted-foreground">
+        {/* Plain <a>: /privacy-policy is a route handler, not a page. */}
+        <a href="/privacy-policy" className="underline underline-offset-4">
+          ASKB Privacy Policy
+        </a>
+      </footer>
+    </div>
+  );
 }
